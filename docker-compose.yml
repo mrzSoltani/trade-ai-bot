@@ -1,0 +1,66 @@
+services:
+  mongodb:
+    image: mongo:8
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.runCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  api:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    env_file: .env
+    ports: ["4000:4000"]
+    depends_on: { mongodb: { condition: service_healthy }, redis: { condition: service_healthy } }
+  dashboard:
+    build: { context: ., dockerfile: docker/dashboard.Dockerfile }
+    env_file: .env
+    ports: ["3000:3000"]
+    depends_on: [api]
+  workers:
+    build: { context: ., dockerfile: docker/node-worker.Dockerfile }
+    env_file: .env
+    environment: { API_URL: http://api:4000 }
+    depends_on: [mongodb, redis]
+  telegram-bot:
+    build: { context: ., dockerfile: docker/node-worker.Dockerfile }
+    command: pnpm --filter @forex-ai/telegram-bot start
+    env_file: .env
+    environment: { API_URL: http://api:4000 }
+    depends_on: [api]
+  feature-engine:
+    build: { context: ., dockerfile: docker/python-service.Dockerfile, args: { SERVICE: feature-engine } }
+    env_file: .env
+    environment: { PORT: 5001 }
+    ports: ["5001:5001"]
+  trading-engine:
+    build: { context: ., dockerfile: docker/python-service.Dockerfile, args: { SERVICE: trading-engine } }
+    env_file: .env
+    environment: { PORT: 5002 }
+    ports: ["5002:5002"]
+  backtest-engine:
+    build: { context: ., dockerfile: docker/python-service.Dockerfile, args: { SERVICE: backtest-engine } }
+    env_file: .env
+    environment: { PORT: 5004 }
+    ports: ["5004:5004"]
+  model-inference:
+    build: { context: ., dockerfile: docker/python-service.Dockerfile, args: { SERVICE: model-inference } }
+    env_file: .env
+    environment: { PORT: 5003 }
+    ports: ["5003:5003"]
+  rl-lab:
+    build: { context: ., dockerfile: docker/python-service.Dockerfile, args: { SERVICE: rl-lab } }
+    env_file: .env
+    environment: { PORT: 5005 }
+    ports: ["5005:5005"]
+volumes:
+  mongo-data:

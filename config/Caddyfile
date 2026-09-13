@@ -1,0 +1,60 @@
+{
+	# Apache owns port 80 on this host. Never create an HTTP redirect listener,
+	# and force ACME to use the TLS-ALPN challenge on the HTTPS listener.
+	auto_https disable_redirects
+	admin off
+}
+
+(dashboard_remote_read_only) {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	route {
+		# A deliberately minimal unauthenticated probe for external uptime checks.
+		@health path /_ops/health
+		header @health Content-Type "application/json; charset=utf-8"
+		respond @health `{"status":"ok","service":"dashboard-edge"}` 200
+
+		# The public dashboard is read-only. Basic authentication protects every
+		# application route, and non-safe methods cannot reach Next.js.
+		basic_auth {
+			{$DASHBOARD_BASIC_AUTH_USER} {$DASHBOARD_BASIC_AUTH_HASH}
+		}
+		@mutation method POST PUT PATCH DELETE CONNECT TRACE
+		respond @mutation "Remote dashboard is read-only." 403
+
+		reverse_proxy 127.0.0.1:3000
+	}
+}
+
+# Keep the existing hostname certificate policy independent from direct-IP
+# issuance. A failure to issue/renew the short-lived IP certificate therefore
+# cannot replace or invalidate this hostname's automation policy.
+https://{$DASHBOARD_PUBLIC_DOMAIN} {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+	import dashboard_remote_read_only
+}
+
+# Let's Encrypt only issues public IP-address certificates from its shortlived
+# ACME profile. Apache owns port 80 on this host, so TLS-ALPN-01 on port 443 is
+# the sole enabled validation path. The certificate is managed and renewed by
+# Caddy; Dashboard/API remain bound to loopback.
+https://{$DASHBOARD_PUBLIC_IPV4} {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			profile shortlived
+			disable_http_challenge
+		}
+	}
+	import dashboard_remote_read_only
+}

@@ -1,0 +1,85 @@
+{
+  "account": { "accountKey": "b2b3091a54533dac3c23afef", "currency": "USD", "tradeMode": "demo" },
+  "accountDay": {
+    "basis": "mt5_broker_server_calendar_day",
+    "complete": true,
+    "durationHours": 23,
+    "endBrokerOffsetSeconds": 10800,
+    "endUtcExclusive": "2026-03-08T21:00:00Z",
+    "key": "2026-03-08",
+    "startBrokerOffsetSeconds": 7200,
+    "startUtc": "2026-03-07T22:00:00Z"
+  },
+  "accountSnapshot": {
+    "balance": 10107.15,
+    "equity": 10108.15,
+    "floatingPnl": 1,
+    "observedAt": "2026-08-11T03:32:37.405310Z",
+    "scope": "current_snapshot_not_account_day_close"
+  },
+  "activity": {
+    "affectedPositions": 3,
+    "dealCount": 5,
+    "entryDealCount": 2,
+    "entryVolume": 0.4,
+    "exitDealCount": 3,
+    "exitVolume": 0.35000000000000003
+  },
+  "attribution": [
+    { "dealCount": 1, "netTradingPnl": 9.5, "owner": "managed_application" },
+    { "dealCount": 2, "netTradingPnl": 1.65, "owner": "managed_unified_candidate" },
+    { "dealCount": 2, "netTradingPnl": -4, "owner": "manual_or_external" }
+  ],
+  "available": true,
+  "closedPositionSeries": [
+    { "attribution": "managed_application", "closedAt": "2026-03-08T07:00:00Z", "netPnl": 9, "symbol": "EURUSD", "volume": 0.1 },
+    { "attribution": "manual_or_external", "closedAt": "2026-03-08T12:00:00Z", "netPnl": -4, "symbol": "GBPUSD", "volume": 0.2 }
+  ],
+  "curve": [
+    { "cumulativeNetPnl": 9.5, "timestamp": "2026-03-08T07:00:00Z" },
+    { "cumulativeNetPnl": 9.25, "timestamp": "2026-03-08T09:00:00Z" },
+    { "cumulativeNetPnl": 11.15, "timestamp": "2026-03-08T10:00:00Z" },
+    { "cumulativeNetPnl": 11.05, "timestamp": "2026-03-08T11:00:00Z" },
+    { "cumulativeNetPnl": 7.15, "timestamp": "2026-03-08T12:00:00Z" }
+  ],
+  "generatedAt": "2026-08-11T03:32:37.405310Z",
+  "integrity": {
+    "accountWideIncludesManualTrades": true,
+    "averageRUnavailableWithoutImmutableInitialRisk": true,
+    "closedPositionPointCount": 2,
+    "closedPositionSourceCount": 2,
+    "closedPositionTruncated": false,
+    "curvePointCount": 5,
+    "curveSourcePointCount": 5,
+    "curveTruncated": false,
+    "entryAndExitCostsIncludedWhenPosted": true,
+    "immutableMt5DealHistory": true,
+    "noMongoTradeReconstruction": true,
+    "nonTradingCashFlowExcluded": true,
+    "positionHistoryUnavailableCount": 0,
+    "queriedDealsMissingClock": 0,
+    "ticketsAndLoginExcluded": true
+  },
+  "metrics": {
+    "averageR": null,
+    "best": { "attribution": "managed_application", "closedAt": "2026-03-08T07:00:00Z", "netPnl": 9, "symbol": "EURUSD", "volume": 0.1 },
+    "breakeven": 0,
+    "closedPositions": 2,
+    "initialRiskCoverage": { "coveredClosedPositions": 0, "ratio": 0, "totalClosedPositions": 2 },
+    "losses": 1,
+    "profitFactor": 2.25,
+    "totalVolume": 0.30000000000000004,
+    "winRate": 0.5,
+    "wins": 1,
+    "worst": { "attribution": "manual_or_external", "closedAt": "2026-03-08T12:00:00Z", "netPnl": -4, "symbol": "GBPUSD", "volume": 0.2 }
+  },
+  "nonTradingCashFlow": { "dealCount": 1, "excludedFromPnl": true, "netAmount": 1000 },
+  "pnl": { "commission": -1.05, "fee": 0, "grossProfit": 8.2, "netTradingPnl": 7.1499999999999995, "swap": 0 },
+  "schemaVersion": "mt5-account-daily-pnl-v1",
+  "source": "mt5_immutable_deal_history",
+  "symbolBreakdown": [
+    { "dealCount": 1, "entryVolume": 0, "exitVolume": 0.1, "netTradingPnl": 9.5, "symbol": "EURUSD" },
+    { "dealCount": 2, "entryVolume": 0.2, "exitVolume": 0.2, "netTradingPnl": -4, "symbol": "GBPUSD" },
+    { "dealCount": 2, "entryVolume": 0.2, "exitVolume": 0.05, "netTradingPnl": 1.65, "symbol": "XAUUSD" }
+  ]
+}

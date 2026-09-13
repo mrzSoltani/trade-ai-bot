@@ -1,0 +1,8 @@
+{
+  "name": "@forex-ai/risk-rules",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "dependencies": { "@forex-ai/shared-types": "workspace:*" },
+  "scripts": { "lint": "tsc --noEmit", "test": "tsx --test test/**/*.test.ts", "build": "tsc" }
+}

@@ -1,0 +1,5 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic-settings==2.7.0
+numpy>=1.26,<2
+MetaTrader5>=5.0.5488,<5.1; platform_system == "Windows"

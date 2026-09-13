@@ -1,0 +1,7 @@
+{
+  "name": "@forex-ai/workers",
+  "version": "0.1.0",
+  "private": true,
+    "scripts": { "dev": "tsx watch src/main.ts", "start": "tsx src/main.ts", "backfill:market-data": "tsx src/run-market-data-backfill.ts", "repair:market-data": "tsx src/run-market-data-gap-repair.ts", "census:fast-opportunity": "tsx src/run-fast-opportunity-census.ts", "train:unified": "tsx src/run-unified-market-training.ts", "train:impulse": "tsx src/run-impulse-precursor-training.ts", "train:neural": "tsx src/run-unified-neural-training.ts", "train:sequence": "tsx src/run-unified-sequence-training.ts", "train:patchtst": "tsx src/run-unified-patchtst-training.ts", "train:ssm": "tsx src/run-unified-causal-ssm-training.ts", "train:research": "tsx src/run-research-training.ts", "train:fast-scalp": "tsx src/run-fast-scalp-training.ts", "train:exit-policy": "tsx src/run-exit-policy-training.ts", "train:rl": "tsx src/run-rl-training.ts", "shadow:foundation": "tsx src/run-foundation-inference.ts", "evaluate:foundation-history": "tsx src/run-foundation-historical-evaluation.ts", "shadow:specialists": "tsx src/run-specialist-shadow.ts", "trade:rl-demo": "tsx src/run-rl-demo.ts", "build": "tsc", "lint": "tsc --noEmit", "test": "tsx --test test/**/*.test.ts" },
+  "dependencies": { "@forex-ai/utils": "workspace:*", "bullmq": "^5.34.6", "fast-xml-parser": "^5.2.5", "typescript": "^5.7.2" }
+}

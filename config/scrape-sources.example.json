@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "id": "licensed-source-example",
+      "enabled": false,
+      "ownerPermissionConfirmed": false,
+      "termsApprovalReference": "Paste the permission or license reference here",
+      "source": "Licensed source name",
+      "url": "https://example.com/news",
+      "itemSelector": "article",
+      "titleSelector": "h2",
+      "urlSelector": "a",
+      "dateSelector": "time",
+      "bodySelector": ".summary",
+      "language": "en"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+-r requirements-timesfm.txt
+timesfm[xreg]==2.0.2

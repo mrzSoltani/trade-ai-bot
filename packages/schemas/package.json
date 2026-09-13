@@ -1,0 +1,9 @@
+{
+  "name": "@forex-ai/schemas",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.ts",
+  "scripts": { "lint": "tsc --noEmit", "test": "tsx --test test/**/*.test.ts", "build": "tsc" },
+  "dependencies": { "zod": "^3.24.1" }
+}
+
