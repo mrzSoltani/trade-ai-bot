@@ -3333,8 +3333,17 @@ class Mt5Client:
         response = _namedtuple_dict(result) if result is not None else {
             "error": str(mt5.last_error())
         }
+        # A partial fill leaves a real position open at the broker. Treating it
+        # as a rejection finalizes the ledger terminally, so reconcile_execution
+        # never revisits it and the position runs with no stop monitoring and no
+        # exit manager. `close()` already accepts DONE_PARTIAL; submission must
+        # too, and then let the evidence check confirm what actually filled.
         broker_reported_done = bool(
-            result is not None and result.retcode == mt5.TRADE_RETCODE_DONE
+            result is not None
+            and result.retcode in (
+                mt5.TRADE_RETCODE_DONE,
+                int(getattr(mt5, "TRADE_RETCODE_DONE_PARTIAL", 10010)),
+            )
         )
         response["quoted_entry_price"] = quoted_entry
         response["worst_case_entry_price"] = worst_entry

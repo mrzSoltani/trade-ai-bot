@@ -475,6 +475,18 @@ export function labelFirstPassage(
   for (let index = 0; index < horizonBars; index += 1) {
     const bar = futureBars[index];
     const open = finite(bar.open, entry); const high = finite(bar.high); const low = finite(bar.low);
+    if (!(high > 0) || !(low > 0) || high < low) {
+      // A non-finite high/low would fall back to 0, which reads as "price
+      // touched zero": the long stop and the short target both appear hit, so
+      // a data hole would be labelled a winning short. Fail the label closed
+      // instead of inventing a trade. The online feedback path already
+      // validates OHLC this way.
+      return {
+        label: 0, labelEndIndex: null, returnAtHorizon: 0, executableReturn: 0, executableReturnNet: 0,
+        executableLongReturn: 0, executableShortReturn: 0, executableLongReturnNet: 0, executableShortReturnNet: 0,
+        entryPrice: entry, riskDistance, targetDistance, quality: 'incomplete', outcome: 'horizon'
+      };
+    }
     const longHitTarget = high >= longTarget; const longHitStop = low <= longStop;
     const shortHitTarget = low <= shortTarget; const shortHitStop = high >= shortStop;
     if (longOutcome === 'horizon' && open <= longStop) {

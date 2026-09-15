@@ -230,6 +230,25 @@ class _DiffusionModel:
     horizon: int
 
 
+def _noise_schedule(steps: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Cosine schedule whose cumulative product terminates at ~0.
+
+    `_sample` starts the reverse chain from a standard normal draw, which is
+    only the correct forward marginal when `alpha_bars[-1]` is near zero. A
+    linear ramp over the handful of steps this model can afford leaves roughly
+    half the signal intact at the top of the chain, so the final denoiser is
+    asked to work on inputs it never saw while fitting. The cosine schedule
+    reaches a fully destroyed terminal state even at eight steps.
+    """
+    offset = 0.008
+    grid = np.linspace(0, 1, steps + 1, dtype=np.float64)
+    cumulative = np.cos((grid + offset) / (1.0 + offset) * np.pi / 2.0) ** 2
+    cumulative = cumulative / cumulative[0]
+    betas = np.clip(1.0 - (cumulative[1:] / cumulative[:-1]), 1e-4, 0.999)
+    alphas = 1.0 - betas
+    return betas, alphas, np.cumprod(alphas)
+
+
 def _time_features(step: int, total_steps: int, rows: int) -> np.ndarray:
     phase = (step + 1) / total_steps
     values = np.asarray(
@@ -246,9 +265,7 @@ def _fit_diffusion(
     seed: int,
 ) -> _DiffusionModel:
     rng = np.random.default_rng(seed)
-    betas = np.linspace(0.015, 0.16, steps, dtype=np.float64)
-    alphas = 1.0 - betas
-    alpha_bars = np.cumprod(alphas)
+    betas, alphas, alpha_bars = _noise_schedule(steps)
     condition = _conditioning(contexts)
     # Stable portable inference reuses helpers from this module but performs
     # no fit.  Defer the heavyweight SciPy/sklearn import to the research
